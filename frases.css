@@ -1,0 +1,370 @@
+:root {
+  --azul-ipc: #0073e6;
+  --azul-hover: #004b99;
+  --amarillo-acento: #ffc800;
+  --blanco: #ffffff;
+  --texto-oscuro: #1e293b;
+  --sombra-suave: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --sombra-fuerte: 0 10px 25px rgba(0, 0, 0, 0.3);
+  --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: #f8fafc;
+  color: var(--texto-oscuro);
+  overflow-x: hidden;
+}
+
+.barra-navegacion {
+  background-color: var(--azul-ipc);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  box-shadow: var(--sombra-suave);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.6rem 0;
+}
+
+.logo img {
+  height: 42px;
+  width: auto;
+  border-radius: 6px;
+  transition: var(--transicion);
+}
+
+.logo img:hover {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.logo span {
+  color: var(--blanco);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+nav {
+  display: flex;
+}
+
+nav a {
+  color: var(--blanco);
+  text-decoration: none;
+  padding: 1.2rem 1.2rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  position: relative;
+  transition: var(--transicion);
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0%;
+  height: 4px;
+  background-color: var(--amarillo-acento);
+  transition: var(--transicion);
+  transform: translateX(-50%);
+  border-radius: 4px 4px 0 0;
+}
+
+nav a:hover,
+nav a.activo {
+  background-color: var(--azul-hover);
+}
+
+nav a:hover::after,
+nav a.activo::after {
+  width: 100%;
+}
+
+.contenedor-inicio {
+  position: relative;
+  min-height: calc(100vh - 65px);
+  display: flex;
+  align-items: center;
+  padding: 0 6%;
+  background: linear-gradient(
+      rgba(0, 0, 0, 0.45),
+      rgba(0, 0, 0, 0.55)
+    ),
+    url('img/fondo.jpeg') center/cover no-repeat;
+}
+
+.contenido-bienvenida {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 3rem 2.5rem;
+  border-radius: 20px;
+  max-width: 580px;
+  box-shadow: var(--sombra-fuerte);
+  animation: entradaSuave 0.9s ease-out;
+}
+
+.contenido-bienvenida h1 {
+  color: var(--blanco);
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.botones {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.botones a {
+  display: inline-block;
+  padding: 0.9rem 1.8rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: var(--transicion);
+  box-shadow: var(--sombra-suave);
+  text-align: center;
+}
+
+.boton-blanco {
+  background-color: var(--blanco);
+  color: var(--texto-oscuro);
+  border: 2px solid var(--blanco);
+}
+
+.boton-blanco:hover {
+  background-color: var(--amarillo-acento);
+  border-color: var(--amarillo-acento);
+  color: var(--texto-oscuro);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(255, 200, 0, 0.4);
+}
+
+.boton-transparente {
+  background-color: rgba(0, 0, 0, 0.35);
+  color: var(--blanco);
+  border: 2px solid var(--blanco);
+}
+
+.boton-transparente:hover {
+  background-color: var(--blanco);
+  color: var(--texto-oscuro);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+}
+
+@keyframes entradaSuave {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   PÁGINA DE FRASES
+   ========================================= */
+
+.seccion-frases {
+  min-height: calc(100vh - 65px);
+  padding: 50px 6%;
+  background-color: #f8fafc;
+}
+
+.seccion-frases h1 {
+  text-align: center;
+  color: var(--azul-ipc);
+  font-size: 40px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.descripcion-frases {
+  text-align: center;
+  color: #64748b;
+  font-size: 16px;
+  margin-bottom: 40px;
+}
+
+/* TÍTULOS: BÁSICOS, BACHILLERATO, ETC. */
+
+.titulo-categoria {
+  max-width: 1000px;
+  margin: 35px auto 15px;
+  padding-left: 12px;
+  color: var(--azul-ipc);
+  font-size: 25px;
+  font-weight: 800;
+  border-left: 5px solid var(--amarillo-acento);
+}
+
+/* CAJA DE CADA GRADO */
+
+.grupo-frases {
+  max-width: 1000px;
+  margin: 12px auto;
+  background-color: var(--blanco);
+  border-radius: 12px;
+  box-shadow: var(--sombra-suave);
+  overflow: hidden;
+}
+
+/* NOMBRE DEL GRADO */
+
+.grupo-frases summary {
+  cursor: pointer;
+  padding: 18px 22px;
+  background-color: var(--azul-ipc);
+  color: var(--blanco);
+  font-size: 17px;
+  font-weight: 700;
+  list-style: none;
+  transition: var(--transicion);
+}
+
+.grupo-frases summary:hover {
+  background-color: var(--azul-hover);
+}
+
+.grupo-frases summary::-webkit-details-marker {
+  display: none;
+}
+
+/* SIGNO + */
+
+.grupo-frases summary::after {
+  content: "+";
+  float: right;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* SIGNO - */
+
+.grupo-frases[open] summary::after {
+  content: "−";
+}
+
+/* CONTENEDOR DE LAS FRASES */
+
+.lista-frases {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  background-color: #f8fafc;
+}
+
+/* CADA FRASE */
+
+.frase {
+  padding: 15px;
+  background-color: var(--blanco);
+  border-radius: 10px;
+  border-left: 4px solid var(--amarillo-acento);
+  color: var(--texto-oscuro);
+  font-size: 15px;
+  line-height: 1.5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: var(--transicion);
+}
+
+.frase:hover {
+  transform: translateY(-3px);
+  border-left-color: var(--azul-ipc);
+  box-shadow: var(--sombra-suave);
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  .barra-navegacion {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .contenido-bienvenida h1 {
+    font-size: 1.8rem;
+  }
+
+  .botones {
+    flex-direction: column;
+  }
+
+  .botones a {
+    width: 100%;
+  }
+
+  /* FRASES EN CELULAR */
+
+  .seccion-frases {
+    padding: 35px 5%;
+  }
+
+  .seccion-frases h1 {
+    font-size: 30px;
+  }
+
+  .descripcion-frases {
+    font-size: 14px;
+  }
+
+  .titulo-categoria {
+    font-size: 21px;
+  }
+
+  .lista-frases {
+    grid-template-columns: 1fr;
+  }
+
+  .grupo-frases summary {
+    font-size: 15px;
+    padding: 15px;
+  }
+
+  .frase {
+    font-size: 14px;
+  }
+}

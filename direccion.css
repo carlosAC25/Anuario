@@ -1,0 +1,220 @@
+:root {
+  --azul-ipc: #0073e6;
+  --azul-hover: #004b99;
+  --amarillo-acento: #ffc800;
+  --blanco: #ffffff;
+  --texto-oscuro: #1e293b;
+  --sombra-suave: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --sombra-fuerte: 0 10px 25px rgba(0, 0, 0, 0.3);
+  --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  background-attachment: fixed;
+  color: #f8fafc;
+  min-height: 100vh;
+}
+
+.barra-navegacion {
+  background-color: var(--azul-ipc);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  box-shadow: var(--sombra-suave);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.6rem 0;
+}
+
+.logo img {
+  height: 42px;
+  width: auto;
+  border-radius: 6px;
+  transition: var(--transicion);
+}
+
+.logo img:hover {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.logo span {
+  color: var(--blanco);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+nav {
+  display: flex;
+}
+
+nav a {
+  color: var(--blanco);
+  text-decoration: none;
+  padding: 1.2rem 1.2rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  position: relative;
+  transition: var(--transicion);
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0%;
+  height: 4px;
+  background-color: var(--amarillo-acento);
+  transition: var(--transicion);
+  transform: translateX(-50%);
+  border-radius: 4px 4px 0 0;
+}
+
+nav a:hover,
+nav a.activo {
+  background-color: var(--azul-hover);
+}
+
+nav a:hover::after,
+nav a.activo::after {
+  width: 100%;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 2.5rem 2rem;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.main-title {
+  text-align: center;
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 
+               0 0 20px rgba(0, 115, 230, 0.4);
+}
+
+.card {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #ffc800;
+  box-shadow: 0 15px 35px rgba(0, 115, 230, 0.25);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.image-frame {
+  flex-shrink: 0;
+  width: 280px;
+  height: 360px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.card:hover .image-frame {
+  border-color: #ffc800;
+  transform: scale(1.02);
+}
+
+.director-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.4s ease;
+}
+
+.card:hover .director-img {
+  transform: scale(1.08);
+}
+
+.text-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.text-content p {
+  text-align: justify;
+}
+
+.closing {
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.signature-container {
+  margin-top: 1rem;
+  width: 200px;
+  display: flex;
+  align-items: center;
+}
+
+.signature-img {
+  width: 100%;
+  height: auto;
+  filter: brightness(0) invert(1);
+  transition: all 0.3s ease;
+}
+
+.card:hover .signature-img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 850px) {
+  .card {
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+  }
+
+  .image-frame {
+    width: 100%;
+    max-width: 280px;
+    height: 320px;
+  }
+}
